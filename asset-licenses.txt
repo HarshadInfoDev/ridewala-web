@@ -91,3 +91,16 @@ data ship. No external recordings, cloned people or sampled memes were used.
 `tools/make_street_rain.py` from seeded noise and synthetic water impacts.
 Project-owned, commercial use permitted. No third-party samples or voice.
 The location mix reuses the registered city, wind and crowd murmur loops.
+
+### RideWala Web comic sound effects
+
+The project owner confirmed permission to reuse these four non-musical
+sound effects in the public web game. Clip pages identify the uploaders
+but do not specify a standard license. The web build uses short mono edits.
+
+| In-game file in `game/assets/audio/` | Source | Uploader |
+|---|---|---|
+| `comic_buzz_web.ogg` | [Wrong Answer Buzzer](https://www.myinstants.com/en/instant/wrong-answer-buzzer-6983/) | mlcajdgy |
+| `comic_sparkle_web_pop.ogg` | [Pop SFX](https://www.myinstants.com/en/instant/pop-sfx-75405/) | Gfox |
+| `comic_scratch_web_snap.ogg` | [Finger Snap](https://www.myinstants.com/en/instant/finger-snap-5865/) | louden2 |
+| `comic_bus_horn_web.ogg` | [Indian Bus horn](https://www.myinstants.com/en/instant/indian-bus-horn-20271/) | kevin1460 |
