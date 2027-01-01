@@ -1,6 +1,6 @@
 
 (() => {
-  const assets = {"index.pck": {"type": "application/octet-stream", "size": 196512568, "parts": ["pck-00-cba4bfb75d73dd2f.bin", "pck-01-e0bc59a0a954b9d8.bin", "pck-02-0657e442608ca65d.bin", "pck-03-5ce4896a56e9e714.bin", "pck-04-6782bb6070df8122.bin", "pck-05-9f2b46751f571e3e.bin", "pck-06-ae3472e3665ec0b4.bin", "pck-07-b50b2d08df93408c.bin", "pck-08-747ba94f93b528fa.bin", "pck-09-fcefa337a502807f.bin"]}, "index.wasm": {"type": "application/wasm", "size": 32012415, "parts": ["wasm-00-b94fd2b0c2dbeab0.bin", "wasm-01-6078ca09df4707ee.bin"]}};
+  const assets = {"index.pck": {"type": "application/octet-stream", "size": 196516112, "parts": ["pck-00-91e0ae07586ce3e1.bin", "pck-01-e0bc59a0a954b9d8.bin", "pck-02-0657e442608ca65d.bin", "pck-03-5ce4896a56e9e714.bin", "pck-04-6782bb6070df8122.bin", "pck-05-9f2b46751f571e3e.bin", "pck-06-ae3472e3665ec0b4.bin", "pck-07-b50b2d08df93408c.bin", "pck-08-747ba94f93b528fa.bin", "pck-09-e4bdf3c175a278a9.bin"]}, "index.wasm": {"type": "application/wasm", "size": 32012415, "parts": ["wasm-00-b94fd2b0c2dbeab0.bin", "wasm-01-6078ca09df4707ee.bin"]}};
   const nativeFetch = window.fetch.bind(window);
   window.fetch = async (resource, options) => {
     const href = typeof resource === 'string' ? resource : resource.url || resource.href;
