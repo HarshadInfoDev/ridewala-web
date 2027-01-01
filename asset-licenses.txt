@@ -1,0 +1,93 @@
+# ASSET LICENCES
+
+Rule: no asset enters the project without a row in the register below, added in the same commit.
+Checked on 29 December 2026. Re-check each source on the day it is used, because terms change.
+
+## Source rules
+
+| Source | Can it ship in the game? | Conditions |
+|---|---|---|
+| Made by us in Blender or code | Yes | Keep the source file |
+| Our own photos | Yes | Blur faces and number plates, remove brand names |
+| Poly Haven, ambientCG | Expected yes (CC0, per the project brief) | Confirm the licence on the asset page when downloading |
+| OpenStreetMap | Yes | Credit "(c) OpenStreetMap contributors" on the map screen and in credits; follow ODbL share-alike for derived data |
+| ElevenLabs, Meshy, paid asset stores | **Not used** | Owner's rule: no paid service. Their free plans restrict use or downloads |
+| Godot Engine | Yes | MIT licence. Its notice must be shown in the credits screen |
+| Fonts from @fontsource | Yes | Open Font Licence, keep the licence file beside the font |
+| Mixamo | Yes, inside the game | Adobe allows use in video games. Do not hand out the raw character or animation files, so keep them out of any public repository |
+| Google Maps, Google 3D Tiles, Street View | **Never** | Not even as traced geometry |
+| Real brand logos, vehicle designs, app looks | **Never** | Use fictional replacements |
+
+## Register
+
+Everything under `game/assets/` is made by scripts in this repository unless a row says otherwise.
+
+| File or folder | Source and link | Author | Licence | Date | Changes made | Credit text |
+|---|---|---|---|---|---|---|
+| `game/assets/audio/*.wav` | `tools/make_audio.py` | This project | Our own | 2026-12-29 | Synthesised | none |
+| `game/assets/world/tex/*` | `game/assets/world/src/` | This project | Our own | 2026-12-29 | Generated | none |
+| `game/assets/vehicles/*`, `game/assets/characters/*` | `art/` | This project | Our own | 2026-12-29 | Built in Blender | none |
+| `game/assets/fonts/*`, `game/assets/world/fonts/*` | npm @fontsource packages | See licence file beside each font | Open Font Licence 1.1 | 2026-12-29 | Some converted to TTF | Font names in credits |
+| `game/world/packs/ahmedabad_zone1.tres` | OpenStreetMap, https://www.openstreetmap.org, extract `gujarat-latest.osm.pbf` from download.openstreetmap.fr, MD5 99faeb7a0e6e35851801ee24c0570b2e | OpenStreetMap contributors | **ODbL 1.0, share-alike: this file only, kept apart from our own data** | 2026-12-29 | Streets selected, carriageways merged, lanes and buildings added by `tools/osm/import_city.py` | Map data (c) OpenStreetMap contributors |
+| `tools/osm/zones/ahmedabad_zone1.json` | Lists OSM way numbers and place positions | OpenStreetMap contributors, this project | ODbL 1.0 | 2026-12-29 | Our selection and rules | as above |
+| `tools/osm/zones/ahmedabad_manek_chowk.built.json` | [OpenStreetMap API extract](https://api.openstreetmap.org/api/0.6/map?bbox=72.5780,23.0180,72.5960,23.0305) | OpenStreetMap contributors | ODbL 1.0 | 2026-12-30 | Selected street centerline to Manek Chowk, adapted for the driving network | Map data (c) OpenStreetMap contributors |
+| `game/assets/people/*.glb`, `*_albedo.webp`, `*_nr.webp`, `crowd/*` | MakeHuman/MPFB2 base mesh, targets, rig and the asset packs makehuman_system_assets, skins01, skins02, hair01, eyebrows01, eyelashes01, bodyparts05 and clothing packs, https://static.makehumancommunity.org/assets/assetpacks.html | MakeHuman community and pack authors | CC0 1.0 (checked on the pack page) | 2026-12-29 | Reshaped, own Indian clothes, textures baked by `art/people` | none needed; "MakeHuman community" as thanks |
+| `game/assets/vehicles/police_car*`, `ambulance*`, `game/assets/props/*` | `art/emergency/` | This project | Our own; lettering drawn with Mukta and Mukta Vaani (OFL 1.1) | 2026-12-30 | Built in code with Blender. Invented designs: no real force, service, maker or registered emblem; number plates are made up | none |
+| `game/assets/people/m7_police*`, `w7_police*`, `m8_medic*`, `w8_medic*`, `crowd/` files of the same names | Bodies, skins, hair, shoes: the MakeHuman CC0 packs of the row above; uniforms, cap, belt and patches: `art/people/` | MakeHuman community, this project | CC0 1.0 and our own | 2026-12-30 | Patches are invented and stand for no real force or service | as above |
+| `game/assets/people/clips.*` | CMU motion capture via https://github.com/una-dinosauria/cmu-mocap; Quaternius Universal Animation Library 1 and 2; own key poses. Full table: `art/people_motion/README.md` | CMU Graphics Lab, Quaternius, this project | CMU: free for commercial use, raw data may not be sold; Quaternius: CC0 1.0 | 2026-12-29 | Retargeted, looped, feet planted | see below |
+| `game/assets/voice/**` | Our own lines (`game/audio/voice/lines.csv`) spoken by the speech model Kokoro-82M v1.0, https://github.com/hexgrad/kokoro, model files from https://github.com/thewh1teagle/kokoro-onnx (release model-files-v1.0) | Lines: this project. Model: hexgrad | Lines: our own. Model weights: Apache 2.0 (checked in the project's README and LICENSE); the model itself is not shipped | 2026-12-30 | Own voice blends, pitch, mood and loudness by `tools/voice`; no real person's voice was cloned | none needed; "Voices made with Kokoro-82M" as thanks |
+| `game/assets/audio/comic_*.ogg`, `siren_*.ogg`, `crash_small.ogg`, `crash_big.ogg`, `glass.ogg`, `skid_long.ogg`, `crowd_murmur.ogg`, `radio_chirp.ogg` | `tools/voice/make_comic.py`, `make_street.py` | This project | Our own | 2026-12-30 | Synthesised, no samples | none |
+| `game/assets/audio/meme/*.ogg`, `meme.json` | `tools/voice/make_meme_band.py`; instruments: FluidR3 GM sound font (Ubuntu package `fluid-soundfont-gm` 3.1-5.3) and VSCO 2 Community Edition, https://github.com/sgossner/VSCO-2-CE | Music: this project. Instruments: Frank Wen and contributors; Versilian Studios | Music: our own. FluidR3: MIT (checked in the package's copyright file). VSCO 2 CE: CC0 1.0 (checked in its LICENSE) | 2026-12-30 | Own melodies and arrangements, played, mixed and mastered by the script. No clip, tune or voice from any film, show, song or website | "FluidR3 GM (c) 2000-2002, 2008 Frank Wen" |
+| `game/assets/icons/ui_icons.svg` | `tools/ui/make_icons.py` from npm `@phosphor-icons/core` 2.1.1 and `@mdi/svg` 7.4.47 | Phosphor Icons; Pictogrammers | MIT; Apache 2.0 (both checked in the packages) | 2026-12-30 | Chosen icons put on one sheet | "Icons: Phosphor Icons (MIT), Material Design Icons by Pictogrammers (Apache 2.0)" |
+| `art/brand/ridewala_logo_owner.png` and what `tools/brand/make_brand.py` cuts from it: `game/assets/brand/*`, `game/assets/icons/icon*.png` | Given by the owner in chat, 30 December 2026 | The owner, with an AI image tool (his words) | The owner's. **Open before Google Play:** name of the tool and that its terms allow commercial use; pictures made by AI may have weak copyright protection | 2026-12-30 | Night removed, cropped, tagline added in Montserrat (OFL 1.1) | none |
+| `art/brand/ridewala_home_owner.png` and what `tools/brand/make_home.py` cuts from it: `game/assets/brand/home/street.webp`, `city_*.webp`, `ride_auto/bike/car.webp` | Given by the owner in chat as the final home screen, 30 December 2026 | The owner; looks made with an AI image tool, as the logo was | The owner's. **Open before Google Play:** name of the tool and that its terms allow commercial use | 2026-12-30 | Buttons and words taken out, the sign of the second city now reads Gandhinagar | none |
+| `game/assets/brand/home/ride_erick.webp` | `art/erickshaw/render.py c card` | This project | Our own | 2026-12-30 | Picture of our own model | none |
+| `game/assets/fonts/montserrat-latin-*.ttf` | npm `@fontsource/montserrat` 6.0.1 | The Montserrat Project Authors | SIL OFL 1.1 (`OFL-montserrat.txt`) | 2026-12-30 | woff2 unpacked to ttf | in the licence file |
+| `game/assets/ui/hud_sheet.png` | `tools/ui/make_hud_art.py` | This project | Our own | 2026-12-30 | Steering wheel, handlebars, pedals drawn in code | none |
+| `game/assets/fonts/rajdhani-*.ttf` | https://github.com/google/fonts/tree/main/ofl/rajdhani | Indian Type Foundry | Open Font Licence 1.1, file beside it | 2026-12-30 | none | Font name in credits |
+| `game/assets/vehicles/e_rickshaw*`, `engine_erick_*`, `horn_erick.wav` | `art/erickshaw/`, `tools/make_audio.py` | This project | Our own | 2026-12-30 | Invented design, no real maker | none |
+| Tools only, nothing of them is shipped: espeak-ng (GPL 3.0, phonemes), kokoro-onnx (MIT), sherpa-onnx, Whisper small, Omnilingual ASR 300M (checking) | see `tools/voice/README.md` | their authors | GPL 3.0 / MIT / Apache 2.0 | 2026-12-30 | Used while making the voices | none |
+
+## Credits text to include at release
+
+- Map data (c) OpenStreetMap contributors, available under the Open Database License: https://www.openstreetmap.org/copyright
+- The motion data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+The Gujarat-style registration plates on the auto, bike, car, e-rickshaw,
+police car and ambulance use fictional registration strings drawn into our own
+vehicle textures. No images of real plates or external textures were added.
+
+Wet tyre audio (`game/assets/audio/tyre_wet.wav`) is original procedural
+sound from `tools/make_wet_tyres.py`. The windscreen shader is original
+code and uses no image or recording. Both are made for this project.
+
+The optional GJ 01 and GJ 18 atlases reuse our vehicle artwork and
+OFL-licensed Mukta lettering. Their generator is
+`tools/plates/make_variants.py`. The registration strings are fictional.
+
+## Scanned surface materials
+
+| File | Source | Author | Licence | Date | Changes | Reference |
+|---|---|---|---|---|---|---|
+| `asphalt_scan_albedo.png`, `asphalt_scan_nr.png` | [Asphalt012](https://ambientcg.com/view?id=Asphalt012), 1K JPG | ambientCG | CC0 1.0 | 2026-12-30 | Calibrated colour, packed GL normal XY and roughness | [Licence](https://docs.ambientcg.com/license/) |
+| `pavers_scan_albedo.png`, `pavers_scan_nr.png` | [PavingStones152](https://ambientcg.com/view?id=PavingStones152), 1K JPG | ambientCG | CC0 1.0 | 2026-12-30 | Resized to 512, packed GL normal XY and roughness | [Licence](https://docs.ambientcg.com/license/) |
+
+The source archives stay outside the project. Rebuild these four maps with
+`game/assets/world/src/import_scanned_surfaces.py`.
+
+### Original driver comedy
+
+The eight lines `long_jam_14–15`, `wrong_turn_07–08`, `tip_05–06` and
+`rain_06–07` in `game/audio/voice/lines.csv` are original project dialogue.
+The 24 corresponding `__driver.ogg` files in `game/assets/voice/{gu,hi,en}`
+use the project driver blend and lip envelopes from `tools/voice` with
+[Kokoro-82M v1.0 INT8 and voices-v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
+under the same Apache 2.0 model terms recorded above. Only speech and timing
+data ship. No external recordings, cloned people or sampled memes were used.
+
+### Street sound
+
+`game/assets/audio/street_rain.wav` is original procedural audio made by
+`tools/make_street_rain.py` from seeded noise and synthetic water impacts.
+Project-owned, commercial use permitted. No third-party samples or voice.
+The location mix reuses the registered city, wind and crowd murmur loops.
