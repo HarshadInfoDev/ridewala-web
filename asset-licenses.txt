@@ -104,3 +104,7 @@ but do not specify a standard license. The web build uses short mono edits.
 | `comic_sparkle_web_pop.ogg` | [Pop SFX](https://www.myinstants.com/en/instant/pop-sfx-75405/) | Gfox |
 | `comic_scratch_web_snap.ogg` | [Finger Snap](https://www.myinstants.com/en/instant/finger-snap-5865/) | louden2 |
 | `comic_bus_horn_web.ogg` | [Indian Bus horn](https://www.myinstants.com/en/instant/indian-bus-horn-20271/) | kevin1460 |
+
+The Web voice expansion adds ten original RideWala jokes, each in English,
+Gujarati and Hindi. They use the same Kokoro-82M synthetic driver voice and
+license as the existing recordings. No externally sourced voices were added.
